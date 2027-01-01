@@ -1,30 +1,27 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:medi_care_frontend/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('HomePage renders redesigned Deep Navy Medi-Care UI', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MediCareApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Medi-Care'), findsOneWidget);
+    expect(find.text('Welcome to Medi-Care'), findsOneWidget);
+    expect(find.text('Personal Health Hub'), findsOneWidget);
+    expect(find.text('Quick Actions'), findsOneWidget);
+    expect(find.text('Appointments'), findsOneWidget);
+    expect(find.text('Find Doctors'), findsOneWidget);
+    expect(find.text('Prescriptions'), findsOneWidget);
+    expect(find.text('Health Records'), findsOneWidget);
+    expect(find.text('No upcoming appointments'), findsOneWidget);
+    expect(find.text('24/7 Care Support'), findsOneWidget);
+    expect(find.bySemanticsLabel('Medi-Care nurse illustration'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    await tester.tap(find.text('Book Appointment'));
     await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.byType(SnackBar), findsOneWidget);
   });
 }
