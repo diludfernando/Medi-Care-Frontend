@@ -2,6 +2,25 @@
 
 Tracks agent actions and changes made inside `Medi-Care-Frontend/`.
 
+## 2027-01-02 10:23 — Upgrade SplashScreen with modern effects and remove subtitle
+
+- **Summary:** Enhanced `SplashScreen` with heartbeat ripple rings, subtle haptic double-pulse, kinetic letter-by-letter `"MEDICARE"` reveal with light shimmer, and smooth glide transition into `HomePage`, and removed the `"Your Health App"` subtitle per user request.
+- **Changes:**
+  - `lib/screens/splash_screen.dart` — added `_HeartbeatRippleRing`, `_ShimmerSweep`, haptic pulse listener, kinetic letter cascade, glide transition, and removed the `"Your Health App"` subtitle.
+  - `test/widget_test.dart` — updated assertions for semantic `'MEDICARE'` label and verified `'Your Health App'` is absent.
+- **Verification:** Pending quick `flutter analyze` check.
+
+## 2027-01-02 09:47 — Add choreographed Medi-Care logo intro animation
+
+- **Summary:** Added a transparent `logo.png` asset and built a custom-drawn, choreographed `SplashScreen` brand animation matching the Medi-Care logo (without a loading spinner), wired it as the app's startup screen, and updated the widget test.
+- **Changes:**
+  - `assets/images/logo.png` — created transparent cropped Medi-Care logo asset.
+  - `pubspec.yaml` — registered `assets/images/logo.png`.
+  - `lib/screens/splash_screen.dart` — created custom `CustomPainter` + staggered `AnimationController` intro animation (heart draw, fill, accent dot, plus badge pop, heartbeat pulse, staggered typography) transitioning to `HomePage`.
+  - `lib/main.dart` — updated `home` from `HomePage` to `SplashScreen`.
+  - `test/widget_test.dart` — updated test to verify logo animation and transition to `HomePage`.
+- **Verification:** `flutter analyze; flutter test` was started and canceled when the user sent a follow-up question.
+
 ## 2027-01-01 21:27 — Redesign HomePage with Deep Navy theme and nurse hero image
 
 - **Summary:** Applied the Deep Navy (`#1E3A8A`) Material 3 theme, redesigned `HomePage`, added the generated nurse illustration asset, and prepared the `feat/deep-navy-home-page` branch.

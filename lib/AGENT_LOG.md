@@ -2,6 +2,14 @@
 
 Tracks agent actions and changes made inside `Medi-Care-Frontend/lib/`.
 
+## 2027-01-02 09:47 — Wire MediCareApp to animated SplashScreen
+
+- **Summary:** Updated `main.dart` to launch with the new custom-animated `SplashScreen` before transitioning into `HomePage`.
+- **Changes:**
+  - `main.dart` — changed `home` from `HomePage` to `SplashScreen`.
+  - `screens/splash_screen.dart` — created choreographed vector logo animation screen.
+- **Verification:** `flutter analyze; flutter test` was started and canceled when the user sent a follow-up question.
+
 ## 2027-01-01 21:27 — Apply Deep Navy theme and redesign HomePage
 
 - **Summary:** Updated `main.dart` with the Deep Navy (`#1E3A8A`) theme and redesigned `screens/home_page.dart` with a nurse portrait hero card.

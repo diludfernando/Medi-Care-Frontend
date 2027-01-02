@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:medi_care_frontend/screens/home_page.dart';
+import 'package:medi_care_frontend/screens/splash_screen.dart';
 
 void main() {
   runApp(const MediCareApp());
@@ -32,7 +32,7 @@ class MediCareApp extends StatelessWidget {
           scrolledUnderElevation: 0,
         ),
       ),
-      home: const HomePage(),
+      home: const SplashScreen(),
     );
   }
 }
